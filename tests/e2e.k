@@ -9,5 +9,11 @@ fn main() {
 
     let rc_d = schema_asyncapi::read_channels("asyncapi: 2.6.0\nchannel x/y broadcast Ev", doc);
     assert(rc_d == 3 && schema_asyncapi::asyncapi_diagnostic(rc_d) == "invalid_direction");
+
+    // Comments/blank lines, unsupported/missing version, no channels & diagnostic
+    assert(schema_asyncapi::read_channels("# c\n\nasyncapi: 1.0.0", doc) == 1);
+    assert(schema_asyncapi::read_channels("channel a/b publish M", doc) == 1);
+    let rc_nc = schema_asyncapi::read_channels("asyncapi: 3.0.0\n", doc);
+    assert(rc_nc == 4 && schema_asyncapi::asyncapi_diagnostic(rc_nc) == "no_channels_defined");
     print("E2E OK");
 }
