@@ -1,6 +1,6 @@
 # k-schema-asyncapi
 
-K0386 · 异步接口描述 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0386 · 异步接口描述 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 AsyncAPI 异步通道规格解析，校验 asyncapi 版本 (2.x/3.x)、channel 通道名、publish/subscribe 方向与消息载荷引用。
 
@@ -11,7 +11,7 @@ AsyncAPI 异步通道规格解析，校验 asyncapi 版本 (2.x/3.x)、channel �
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_asyncapi;`：
 
 ```sh
-k add kense-labs/k-schema-asyncapi --version "^0.1.0"
+k add kense-labs/k-schema-asyncapi --version "^0.1.1"
 k lock
 k audit
 ```
