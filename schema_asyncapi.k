@@ -1,7 +1,7 @@
 namespace schema_asyncapi;
 
 import std;
-import .internal.core;
+import .internal.schema_asyncapi_core;
 
 struct ChannelDef {
     name:      u8[..47] = "",
@@ -32,7 +32,7 @@ fn read_channels(spec: const u8[:], out: AsyncApiDoc&) -> i64 {
         }
         if starts_with(line, "asyncapi:") {
             let v = trim(line[9..]);
-            if !core::valid_asyncapi_ver(v) || v.len > 15 {
+            if !schema_asyncapi_core::valid_asyncapi_ver(v) || v.len > 15 {
                 return 1;
             }
             next.version = v;

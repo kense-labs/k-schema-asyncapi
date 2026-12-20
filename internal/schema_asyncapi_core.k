@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_asyncapi_core;
 
 import std;
 
