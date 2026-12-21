@@ -31,14 +31,14 @@ fn read_channels(spec: const u8[:], out: AsyncApiDoc&) -> i64 {
             continue;
         }
         if starts_with(line, "asyncapi:") {
-            let v = trim(line[9..]);
+            let v = trim(schema_asyncapi_core::_k_sub(line, 9, line.len));
             if !schema_asyncapi_core::valid_asyncapi_ver(v) || v.len > 15 {
                 return 1;
             }
             next.version = v;
         } else if starts_with(line, "channel ") {
             // Syntax: "channel user/signedup publish UserSignedUp"
-            let rest = trim(line[8..]);
+            let rest = trim(schema_asyncapi_core::_k_sub(line, 8, line.len));
             let cname, r1, ok1 = split_once(rest, ' ');
             if !ok1 || cname.len == 0 || cname.len > 47 { return 2; }
             let dir, msg_raw, ok2 = split_once(trim(r1), ' ');
@@ -48,7 +48,7 @@ fn read_channels(spec: const u8[:], out: AsyncApiDoc&) -> i64 {
                 return 3;
             }
             if next.count >= 16 { return 2; }
-            next.channels[next.count] = ChannelDef { name: cname, direction: dir, message: msg };
+            next.channels[(next.count) & 15] = ChannelDef { name: cname, direction: dir, message: msg };
             next.count += 1;
         } else {
             return 2;
