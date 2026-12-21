@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `1e03665a786949b63d89f0d1191915bd5b51c28f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `456b8631f634217d1a1a31fb4fee9b9b71c00ae6`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为AsyncAPI 异步通道规格解析，校验 asyncapi 版本 (2.x/3.x)、channel 通道名、publish/subscribe 方向与消息载荷引用。
 - [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 4 个，为假的有 32 个。
 - 输入边界为覆盖版本校验、合法/非法方向、空消息名与多通道列表共 32 组样本。
